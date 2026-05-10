@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Historia de Nosotros Dos 💫</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Lora:ital,wght@0,400;1,400&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fdf6ee;
+    --blush: #f2c4b0;
+    --rose: #c8607a;
+    --deep: #7a1e3a;
+    --warm: #d4845a;
+    --ink: #2a1a1f;
+    --gold: #c9943a;
+    --soft: #f9ede6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--cream);
+    font-family: 'Lora', serif;
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── Petals ── */
+  .petal-rain { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; overflow: hidden; }
+  .petal {
+    position: absolute;
+    top: -40px;
+    font-size: 1.4rem;
+    animation: fall linear infinite;
+    opacity: 0.7;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  /* ── Cover ── */
+  #cover {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    background: radial-gradient(ellipse at 50% 30%, #fbddd0 0%, #f5c9b8 40%, #e8a090 100%);
+    overflow: hidden;
+  }
+  #cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8607a' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .cover-heart {
+    font-size: 5rem;
+    animation: heartbeat 1.8s ease-in-out infinite;
+    margin-bottom: 1.5rem;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.15); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    70% { transform: scale(1); }
+  }
+  .cover-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    color: var(--deep);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 20px rgba(122,30,58,0.15);
+  }
+  .cover-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 2.5vw, 1.4rem);
+    color: var(--rose);
+    font-style: italic;
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.05em;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    font-size: 0.85rem;
+    color: var(--rose);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+    cursor: pointer;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+  .scroll-hint::after { content: ' ↓'; }
+
+  /* ── Timeline ── */
+  #timeline {
+    position: relative;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 6rem;
+  }
+  .timeline-line {
+    position: absolute;
+    left: 50%;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, transparent, var(--blush) 8%, var(--rose) 50%, var(--blush) 92%, transparent);
+    transform: translateX(-50%);
+  }
+
+  .chapter {
+    position: relative;
+    width: calc(50% - 2.5rem);
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    margin-bottom: 3.5rem;
+  }
+  .chapter.visible { opacity: 1; transform: translateY(0); }
+  .chapter:nth-child(odd) { margin-left: 0; }
+  .chapter:nth-child(even) { margin-left: calc(50% + 2.5rem); }
+
+  .chapter-dot {
+    position: absolute;
+    top: 1.2rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    background: var(--rose);
+    border: 3px solid var(--cream);
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--blush);
+    transition: transform 0.3s;
+  }
+  .chapter:nth-child(odd) .chapter-dot { right: -3rem; }
+  .chapter:nth-child(even) .chapter-dot { left: -3rem; }
+
+  .chapter-card {
+    background: white;
+    border-radius: 1.2rem;
+    padding: 1.8rem 1.6rem;
+    box-shadow: 0 4px 30px rgba(200,96,122,0.1), 0 1px 4px rgba(200,96,122,0.08);
+    border: 1px solid rgba(242,196,176,0.5);
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .chapter-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(to right, var(--blush), var(--rose));
+  }
+  .chapter-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(200,96,122,0.2);
+  }
+  .chapter-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .chapter-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.7rem;
+    color: var(--deep);
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+  .chapter-preview {
+    font-size: 0.9rem;
+    color: #7a6068;
+    line-height: 1.7;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .read-more {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-size: 0.8rem;
+    color: var(--rose);
+    letter-spacing: 0.08em;
+    font-style: italic;
+  }
+
+  /* ── Modal ── */
+  #modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(42,26,31,0.65);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  #modal-overlay.open { opacity: 1; pointer-events: all; }
+  #modal {
+    background: var(--soft);
+    border-radius: 1.5rem;
+    max-width: 620px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 2.5rem 2.2rem;
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+    box-shadow: 0 25px 80px rgba(122,30,58,0.25);
+  }
+  #modal-overlay.open #modal { transform: scale(1); }
+  .modal-emoji { font-size: 2.5rem; margin-bottom: 0.5rem; }
+  .modal-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.4rem;
+  }
+  .modal-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    color: var(--deep);
+    margin-bottom: 1.2rem;
+  }
+  .modal-body {
+    font-size: 1rem;
+    line-height: 1.9;
+    color: #4a3040;
+  }
+  .modal-body p { margin-bottom: 1rem; }
+  #modal-close {
+    position: absolute;
+    top: 1rem; right: 1.2rem;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--rose);
+    line-height: 1;
+    padding: 0.3rem;
+    transition: transform 0.2s;
+  }
+  #modal-close:hover { transform: rotate(90deg); }
+
+  /* ── Finale ── */
+  #finale {
+    text-align: center;
+    padding: 5rem 2rem 6rem;
+    background: linear-gradient(to bottom, var(--cream), #fce8df);
+    position: relative;
+  }
+  .finale-decor {
+    font-size: 2rem;
+    letter-spacing: 0.5rem;
+    color: var(--rose);
+    opacity: 0.5;
+    margin-bottom: 2rem;
+  }
+  .finale-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    color: var(--deep);
+    margin-bottom: 2rem;
+  }
+  .tags-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    justify-content: center;
+    max-width: 500px;
+    margin: 0 auto 3rem;
+  }
+  .tag {
+    background: white;
+    border: 1.5px solid var(--blush);
+    border-radius: 100px;
+    padding: 0.5rem 1.2rem;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--rose);
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.5s, transform 0.5s, background 0.3s;
+    cursor: default;
+  }
+  .tag.visible { opacity: 1; transform: scale(1); }
+  .tag:hover { background: var(--blush); color: white; border-color: var(--blush); }
+  .finale-date {
+    font-size: 0.85rem;
+    color: var(--warm);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 3rem;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .timeline-line { left: 1.2rem; }
+    .chapter { width: calc(100% - 3.5rem); margin-left: 3.5rem !important; }
+    .chapter:nth-child(odd) .chapter-dot,
+    .chapter:nth-child(even) .chapter-dot { left: -2.6rem; right: auto; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Petals -->
+<div class="petal-rain" id="petals"></div>
+
+<!-- Cover -->
+<section id="cover">
+  <div class="cover-heart">💗</div>
+  <h1 class="cover-title">Historia de<br>Nosotros Dos</h1>
+  <p class="cover-subtitle">Para la mujer que robó mi mirada…<br>y después robó todo lo demás</p>
+  <span class="scroll-hint" onclick="document.getElementById('timeline').scrollIntoView({behavior:'smooth'})">Nuestra historia</span>
+</section>
+
+<!-- Timeline -->
+<section id="timeline">
+  <div class="timeline-line"></div>
+
+  <!-- Chapter 1 -->
+  <div class="chapter" data-chapter="1">
+    <div class="chapter-dot"></div>
+    <div class="chapter-card" onclick="openModal(1)">
+      <div class="chapter-label">🌱 Capítulo 1</div>
+      <h2 class="chapter-title">Primer Semestre</h2>
+      <p class="chapter-preview">Las primeras veces que hablamos fueron sobre la carrera… y desde entonces no pude dejar de admirarte.</p>
+      <span class="read-more">Leer más →</span>
+    </div>
+  </div>
+
+  <!-- Chapter 2 -->
+  <div class="chapter" data-chapter="2">
+    <div class="chapter-dot"></div>
+    <div class="chapter-card" onclick="openModal(2)">
+      <div class="chapter-label">🌬️ Capítulo 2</div>
+      <h2 class="chapter-title">Segundo Semestre</h2>
+      <p class="chapter-preview">La distancia nos separó, pero mis ojos siempre te encontraban entre la multitud.</p>
+      <span class="read-more">Leer más →</span>
+    </div>
+  </div>
+
+  <!-- Chapter 3 -->
+  <div class="chapter" data-chapter="3">
+    <div class="chapter-dot"></div>
+    <div class="chapter-card" onclick="openModal(3)">
+      <div class="chapter-label">🌸 Capítulo 3</div>
+      <h2 class="chapter-title">Tercer Semestre</h2>
+      <p class="chapter-preview">Volvimos a hablar, estadística y topografía de excusa para estar cerca.</p>
+      <span class="read-more">Leer más →</span>
+    </div>
+  </div>
+
+  <!-- Chapter 4 -->
+  <div class="chapter" data-chapter="4">
+    <div class="chapter-dot"></div>
+    <div class="chapter-card" onclick="openModal(4)">
+      <div class="chapter-label">☀️ Capítulo 4</div>
+      <h2 class="chapter-title">Vacacional de Estática</h2>
+      <p class="chapter-preview">Te vi diferente. Más calmada, más divertida, más tú. Y me enamoré un poco más sin querer.</p>
+      <span class="read-more">Leer más →</span>
+    </div>
+  </div>
+
+  <!-- Chapter 5 -->
+  <div class="chapter" data-chapter="5">
+    <div class="chapter-dot"></div>
+    <div class="chapter-card" onclick="openModal(5)">
+      <div class="chapter-label">🤝 Capítulo 5</div>
+      <h2 class="chapter-title">Cuarto Semestre</h2>
+      <p class="chapter-preview">Nos convertimos en equipo. Vi lo buena persona que eres, lo linda y lo caprichosa también.</p>
+      <span class="read-more">Leer más →</span>
+    </div>
+  </div>
+
+  <!-- Chapter 6 -->
+  <div class="chapter" data-chapter="6">
+    <div class="chapter-dot"></div>
+    <div class="chapter-card" onclick="openModal(6)">
+      <div class="chapter-label">💫 Capítulo 6</div>
+      <h2 class="chapter-title">Semestre Actual</h2>
+      <p class="chapter-preview">Mi cumpleaños, un beso que no debí permitir pero que quería con todo… y dejé que pasara.</p>
+      <span class="read-more">Leer más →</span>
+    </div>
+  </div>
+
+  <!-- Chapter 7 -->
+  <div class="chapter" data-chapter="7">
+    <div class="chapter-dot"></div>
+    <div class="chapter-card" onclick="openModal(7)">
+      <div class="chapter-label">❤️ Capítulo 7</div>
+      <h2 class="chapter-title">20 de Abril, 2026</h2>
+      <p class="chapter-preview">Un domingo que iba a ser tranquilo… y se convirtió en el día que más recuerdo a detalle.</p>
+      <span class="read-more">Leer más →</span>
+    </div>
+  </div>
+</section>
+
+<!-- Finale -->
+<section id="finale">
+  <div class="finale-decor">✦ ✦ ✦</div>
+  <h2 class="finale-title">Lo que siento por ti</h2>
+  <div class="tags-grid" id="tags">
+    <span class="tag">Te quiero mucho</span>
+    <span class="tag">Te adoro</span>
+    <span class="tag">Me encantas</span>
+    <span class="tag">Te aprecio</span>
+    <span class="tag">Me inspiras a ser mejor</span>
+    <span class="tag">Me haces muy feliz</span>
+    <span class="tag">Te estimo</span>
+  </div>
+  <div class="finale-decor">💗</div>
+  <p class="finale-date">Escrito con el corazón · 2026</p>
+</section>
+
+<!-- Modal -->
+<div id="modal-overlay" onclick="closeModal(event)">
+  <div id="modal">
+    <button id="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-emoji" id="modal-emoji"></div>
+    <div class="modal-tag" id="modal-tag"></div>
+    <h2 class="modal-title" id="modal-title"></h2>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+  // ── Chapters data ──
+  const chapters = {
+    1: {
+      emoji: '🌱',
+      tag: 'Capítulo 1 · Primer Semestre',
+      title: 'La primera vez que te noté',
+      body: `<p>Las primeras veces que hablamos fueron sobre la carrera, y desde ese semestre me di cuenta de lo aplicada e inteligente que eres.</p>
+             <p>Me llamó mucho la atención tu carisma fuerte y tu belleza natural. Me gustó mucho tu forma de ser y de actuar con decisión.</p>
+             <p>Me gustaste… pero no quise hacer nada, ni me motivé tampoco. En pocas palabras: solo te admiré de lejitos.</p>
+             <p>Recuerdo el final de ese semestre, una conversación que Tamayo volvió incómoda pero que me da un poco de risa y que guardo como un recuerdo bonito.</p>`
+    },
+    2: {
+      emoji: '🌬️',
+      tag: 'Capítulo 2 · Segundo Semestre',
+      title: 'La distancia que dolía',
+      body: `<p>En este tiempo no hablamos casi. Solo en cálculo y en ocasiones de trabajos.</p>
+             <p>Tú estabas con tu grupo y yo con el mío. Fuimos distantes en este semestre… y de todas formas te miraba de lejitos.</p>
+             <p>Siempre de lejitos.</p>`
+    },
+    3: {
+      emoji: '🌸',
+      tag: 'Capítulo 3 · Tercer Semestre',
+      title: 'Volvimos a acercarnos',
+      body: `<p>Acá volvimos a hablar más seguido. Compartimos materias, estadística y topografía, donde solíamos hablar.</p>
+             <p>Además de eso, ya te juntabas un poco más con nuestro grupo, aunque no del todo. Al principio te mantenías distante.</p>
+             <p>Pero el camino se iba acortando, sin que ninguno de los dos lo planeara.</p>`
+    },
+    4: {
+      emoji: '☀️',
+      tag: 'Capítulo 4 · Vacacional de Estática',
+      title: 'Te vi diferente',
+      body: `<p>Las primeras semanas estabas con alguien. Te sentabas con él y se la pasaban juntos, hasta que empezaste a estar más con nosotros y comenzamos a sentarnos todos juntos.</p>
+             <p>Y yo te vi en otro aspecto: más calmada, más divertida y risueña.</p>
+             <p>Pero no hice nada. Tú estabas con tu pareja y yo estaba recogiendo migajas.</p>
+             <p>Aun así, esa versión tuya se me quedó grabada para siempre.</p>`
+    },
+    5: {
+      emoji: '🤝',
+      tag: 'Capítulo 5 · Cuarto Semestre',
+      title: 'Una amistad que se convirtió en algo más',
+      body: `<p>Empezamos a ver todo juntos: todas las materias del semestre. Hablamos más seguido y entre nosotros tres se formó una amistad muy bonita. Nos ayudábamos y formamos un equipo de trabajo aplicado y unido.</p>
+             <p>Ahí me di cuenta lo buena persona que eres, lo linda y amorosa que eres, lo caprichosa y regañona que sueles llegar a ser.</p>
+             <p>Te vi como una muy buena amiga, muy cercana. Empecé a contarte cositas mías. Nos hicimos más cercanos y fue bonito.</p>`
+    },
+    6: {
+      emoji: '💫',
+      tag: 'Capítulo 6 · Semestre Actual',
+      title: 'El beso que no debí permitir… pero quería',
+      body: `<p>Empezamos nuevamente a ver todo juntos, y es bonito porque la amistad es muy genuina y se siente tan bien pasar tiempo con ustedes. Sí hubo conflictos y malentendidos, pero se solucionaron de la mejor manera.</p>
+             <p>El día de mi cumpleaños agradecí que cada uno de ustedes estuviera ahí, sobre todo las personas que pensé que no lo iban a estar. Como tú.</p>
+             <p>Estando tomado dije cosas que no quise decir, pero igual las sentía. Y pasó eso nuevamente el día del beso: solo dejé que me besaras y no hice nada porque en el fondo yo quería. No me negué porque me gustó. Y pues si a mí me dan algo, yo lo devuelvo… y te volví a besar.</p>
+             <p>Cuando me hiciste la pregunta: <em>¿Te arrepientes?</em>… créeme que quería responderte que no. Que si fuera por mí dejaría que se repitiera una y otra vez. Pero me negaba a sentir lo que siento ahora.</p>`
+    },
+    7: {
+      emoji: '❤️',
+      tag: 'Capítulo 7 · 20 de Abril, 2026',
+      title: 'El día que lo cambió todo',
+      body: `<p>Tuve un fin de semana difícil. Quería estar solo y tranquilo, estar en mis cosas y sin problemas. Y decidiste invitarme a hacer el almuerzo. Yo acepté… de todas formas, ¿qué podía pasar?</p>
+             <p>Ese día hicimos trabajos, comimos bien y me gustaron las hamburguesas que preparaste. Me gusta todo lo que me preparas, es muy rico y me encanta. Además de eso, tomamos un poco de alcohol, que nos hizo volver a repetir la sensación de aquel beso.</p>
+             <p>Todo escaló tan rápido pero de una forma tan bonita que hasta el día de hoy lo recuerdo a detalle. Tal vez tú no, pero yo sí. Estaba tan lúcido que no quería hacer nada… pero al final solo decidí dejarme llevar y disfrutar del momento. Un momento que se alargó toda la semana y que fue tan lindo.</p>
+             <p>Me gustó mucho acompañarte a hacer compras, hablar sobre ti, estar contigo, hacerte un desayuno, hacer perros contigo, comer hamburguesa contigo… y sobre todo dormir y acariciarte.</p>
+             <p>Han pasado dos domingos donde nos hemos encontrado y han sido tan bonitos que no paro de pensar en cuándo se volverá a repetir.</p>
+             <p>Solo quiero que esto siga siendo así y poder cumplir las cosas que hemos dicho y planeado.</p>`
+    }
+  };
+
+  // ── Modal ──
+  function openModal(n) {
+    const c = chapters[n];
+    document.getElementById('modal-emoji').textContent = c.emoji;
+    document.getElementById('modal-tag').textContent = c.tag;
+    document.getElementById('modal-title').textContent = c.title;
+    document.getElementById('modal-body').innerHTML = c.body;
+    document.getElementById('modal-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(e) {
+    if (!e || e.target === document.getElementById('modal-overlay') || e.currentTarget.id === 'modal-close') {
+      document.getElementById('modal-overlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+  // ── Intersection Observer ──
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.chapter').forEach(c => io.observe(c));
+
+  const tagsObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      document.querySelectorAll('.tag').forEach((t, i) => {
+        setTimeout(() => t.classList.add('visible'), i * 150);
+      });
+      tagsObs.disconnect();
+    }
+  }, { threshold: 0.4 });
+  tagsObs.observe(document.getElementById('tags'));
+
+  // ── Petals ──
+  const emojis = ['🌸', '🌺', '💕', '✨', '🌷', '💗'];
+  const rain = document.getElementById('petals');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      font-size: ${0.9 + Math.random() * 1.2}rem;
+      animation-duration: ${6 + Math.random() * 8}s;
+      animation-delay: ${Math.random() * 8}s;
+    `;
+    rain.appendChild(p);
+  }
+</script>
+</body>
+</html>
